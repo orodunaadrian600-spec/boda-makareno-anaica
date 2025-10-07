@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boda Makareno & Anaica</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(to bottom, #fff8f0, #fdd5a5);
+            color: #4b2e05;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+            padding: 80px 20px;
+        }
+
+        h1 {
+            font-size: 3.2em;
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        /* Sección de detalles */
+        .details {
+            background: rgba(255, 255, 255, 0.9);
+            margin: 40px auto;
+            width: 85%;
+            max-width: 700px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .details p {
+            font-size: 1.2em;
+            line-height: 1.7;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 35px;
+            background-color: #e7a76c;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .button:hover {
+            background-color: #d98c50;
+        }
+
+        /* Cuenta regresiva */
+        .countdown {
+            margin: 40px 0;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #d17a7a;
+        }
+
+        /* Galería */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px auto;
+            width: 90%;
+        }
+
+        .gallery img {
+            width: 280px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Formulario RSVP */
+        .rsvp {
+            background: rgba(255, 255, 255, 0.9);
+            width: 85%;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        input, textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+
+        button {
+            padding: 10px 25px;
+            background: #e7a76c;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #d98c50;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #7a5b42;
+        }
+
+        /* Animaciones */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 2s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Música botón */
+        #music-btn {
+            background: #d17a7a;
+            color: white;
+            border-radius: 50px;
+            padding: 10px 20px;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            border: none;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        #music-btn:hover {
+            background: #b35e5e;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MÚSICA -->
+    <audio id="music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_653935b32a.mp3?filename=wedding-day-110857.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-btn">🎶 Música</button>
+
+    <header class="fade-in">
+        <h1>Makareno & Anaica</h1>
+        <h2>💛 ¡Nos casamos! 💛</h2>
+    </header>
+
+    <section class="details fade-in">
+        <p>Con el sonido del mar y el atardecer de testigos, queremos compartir contigo un día lleno de amor y alegría.</p>
+        <p><strong>📅 Fecha:</strong> 24 de octubre</p>
+        <p><strong>⏰ Hora:</strong> 5:00 p.m.</p>
+        <p><strong>📍 Lugar:</strong> Restaurante <em>Sal y Pimienta</em>, Playa Zipolite, Oaxaca</p>
+        <a href="https://maps.app.goo.gl/" target="_blank" class="button">Ver ubicación en mapa</a>
+    </section>
+
+    <!-- CUENTA REGRESIVA -->
+    <div class="countdown fade-in">
+        Falta <span id="days"></span> días para el gran día 💍
+    </div>
+
+    <!-- GALERÍA -->
+    <section class="gallery fade-in">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Foto pareja 1">
+        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80" alt="Foto pareja 2">
+        <img src="https://images.unsplash.com/photo-1504208434309-cb69f4fe52b0?auto=format&fit=crop&w=800&q=80" alt="Foto playa 3">
+        <img src="https://images.unsplash.com/photo-1498654200943-1088dd4438ae?auto=format&fit=crop&w=800&q=80" alt="Foto playa 4">
+    </section>
+
+    <!-- FORMULARIO RSVP -->
+    <section class="rsvp fade-in">
+        <h2>Confirmar Asistencia</h2>
+        <form onsubmit="enviarFormulario(event)">
+            <input type="text" id="nombre" placeholder="Tu nombre completo" required><br>
+            <input type="number" id="personas" placeholder="Número de acompañantes" required><br>
+            <textarea id="mensaje" rows="3" placeholder="Mensaje (opcional)"></textarea><br>
+            <button type="submit">Confirmar</button>
+        </form>
+        <p id="confirmacion" style="margin-top:15px; color:#4b2e05; font-weight:bold;"></p>
+    </section>
+
+    <footer>
+        <p>Con amor, <strong>Makareno & Anaica</strong> 🌴💍</p>
+        <p>“Donde hay amor, siempre hay un atardecer perfecto.”</p>
+    </footer>
+
+    <script>
+        // MÚSICA
+        const music = document.getElementById("music");
+        const btn = document.getElementById("music-btn");
+        let playing = false;
+
+        btn.onclick = function() {
+            if (!playing) {
+                music.play();
+                btn.textContent = "⏸️ Pausar";
+                playing = true;
+            } else {
+                music.pause();
+                btn.textContent = "🎶 Música";
+                playing = false;
+            }
+        };
+
+        // CUENTA REGRESIVA
+        const weddingDate = new Date("October 24, 2025 17:00:00").getTime();
+        const countdown = document.getElementById("days");
+        const interval = setInterval(() => {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            countdown.textContent = days;
+        }, 1000);
+
+        // FORMULARIO
+        function enviarFormulario(e) {
+            e.preventDefault();
+            document.getElementById("confirmacion").textContent = 
+                "💌 ¡Gracias por confirmar tu asistencia!";
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
